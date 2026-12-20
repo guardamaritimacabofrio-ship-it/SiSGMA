@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiSGMA</title>
+<meta name="theme-color" content="#0a1220">
+<meta name="description" content="Sistemas da Guarda Marítima e Ambiental de Cabo Frio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SiSGMA">
+<style>
+  :root {
+    --fundo: #0a1220; --painel: #13223a; --painel2: #1b2f4f; --borda: #2c4467;
+    --ouro: #e0b34a; --ouro-esc: #a97e1c; --texto: #f2ede0; --suave: #9fb0c9;
+    --verde: #38c98a; --verm: #ff6b5e;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, #17294a 0%, var(--fundo) 60%) fixed;
+    color: var(--texto);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header {
+    padding: calc(18px + env(safe-area-inset-top)) 10px 16px;
+    border-bottom: 2px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--ouro), transparent) 1;
+  }
+  .arte { display: grid; grid-template-columns: 1fr 3px 1fr; align-items: stretch; max-width: 560px; margin: 0 auto; }
+  .arte .lado { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; padding: 0 6px; gap: 10px; }
+  .arte .linha { background: linear-gradient(180deg, transparent, #fff1c4 15%, var(--ouro) 50%, var(--ouro-esc) 85%, transparent); transform: skewX(-8deg); border-radius: 2px; }
+  .arte .topo { font-size: .78rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--texto); text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+  .arte h1 { margin: 0; font-size: 1.9rem; letter-spacing: .12em; background: linear-gradient(180deg, #fff1c4, var(--ouro) 60%, var(--ouro-esc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .arte .gcm { width: 132px; max-width: 100%; height: auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); }
+  .arte .gma { width: 124px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; box-shadow: 0 0 0 3px var(--ouro), 0 8px 24px rgba(0,0,0,.5); }
+  .arte .base { font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--texto); line-height: 1.25; text-shadow: 0 2px 6px rgba(0,0,0,.6); min-height: 2.5em; }
+  main { max-width: 560px; margin: 0 auto; padding: 22px 16px 32px; }
+  h2 { margin: 0 0 14px; font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ouro); }
+  .grade { display: grid; gap: 12px; }
+  .botao {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; min-height: 76px; padding: 14px 18px;
+    border: 1px solid var(--borda); border-radius: 16px;
+    background: linear-gradient(180deg, var(--painel2), var(--painel)); color: var(--texto);
+    font: inherit; font-size: 1.15rem; font-weight: 700; text-align: left;
+    text-decoration: none; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  }
+  .botao:active { transform: translateY(2px); }
+  .botao small { display: block; font-weight: 500; font-size: .8rem; color: var(--suave); margin-top: 2px; }
+  .botao .ico { font-size: 1.7rem; flex: none; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 12px; background: rgba(224,179,74,.14); }
+  .botao.taser { position: relative; overflow: hidden; min-height: 120px; padding-right: 46%; border-color: var(--ouro-esc);
+    background: radial-gradient(90% 120% at 85% 50%, rgba(224,179,74,.22), transparent 60%), linear-gradient(180deg, var(--painel2), var(--painel)); }
+  .botao.taser img { position: absolute; right: 8px; top: 50%; width: 44%; max-width: 230px; transform: translateY(-50%) rotate(-4deg); filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); pointer-events: none; }
+  .botao.sub { border: 1px solid var(--ouro-esc); }
+  .botao.voltar { background: transparent; border: 0; color: var(--ouro); box-shadow: none; min-height: 48px; font-size: 1rem; padding-left: 4px; }
+  .botao.pendente { opacity: .5; }
+  .tela { display: none; }
+  .tela.ativa { display: block; }
+  .aviso { margin-top: 22px; font-size: .8rem; text-align: center; color: var(--suave); }
+  #instalar { display: none; margin-top: 18px; background: var(--ouro); color: #1a1405; border: 0; justify-content: center; text-align: center; min-height: 56px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="arte">
+    <div class="lado">
+      <div class="topo">Guarda Civil Municipal</div>
+      <img class="gcm" src="icons/gcm.png" alt="Brasão da Guarda Civil Municipal de Cabo Frio">
+      <div class="base">&nbsp;</div>
+    </div>
+    <div class="linha"></div>
+    <div class="lado">
+      <h1>SISGMA</h1>
+      <img class="gma" src="icons/gma.png" alt="Brasão da Guarda Marítima e Ambiental de Cabo Frio">
+      <div class="base">Grupamento Marítimo<br>e Ambiental</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- TELA INICIAL -->
+  <section class="tela" id="tela-inicio">
+    <h2>Escolha o sistema</h2>
+    <div class="grade">
+      <button class="botao taser" data-vai="taser"><span>Taser AINM<small>Retirada, defeito e ocorrência</small></span><img src="icons/taser.png" alt="Taser X2 AINM"></button>
+      <a class="botao" data-link="vrt" target="_blank" rel="noopener"><span class="ico">🚓</span><span>Inspeção VRT<small>Formulário da viatura</small></span></a>
+    </div>
+    <button class="botao" id="instalar" type="button">📲 Instalar o SiSGMA neste celular</button>
+  </section>
+
+  <!-- TASER -->
+  <section class="tela" id="tela-taser">
+    <button class="botao voltar" data-vai="inicio">← Voltar</button>
+    <h2>Taser AINM · Kit Menos Letal</h2>
+    <div class="grade">
+      <a class="botao sub" data-link="taserRetirada" target="_blank" rel="noopener"><span class="ico">📤</span><span>Retirada<small>Início do plantão</small></span></a>
+      <a class="botao sub" data-link="taserDefeito" target="_blank" rel="noopener"><span class="ico">🛠️</span><span>Defeito<small>Registrar defeito no kit</small></span></a>
+      <a class="botao sub" data-link="taserOcorrencia" target="_blank" rel="noopener"><span class="ico">📝</span><span>Ocorrência<small>Uso de taser ou espargidor</small></span></a>
+    </div>
+  </section>
+
+  <p class="aviso">Ao abrir um formulário, entre com o e-mail Google cadastrado.</p>
+</main>
+
+<script>
+  // ===== LINKS DOS SISTEMAS: se algum mudar, troque aqui e só aqui =====
+  const LINKS = {
+    // Formulários do Taser (se recriar com limparTudo + configurar, os endereços mudam: rode mostrarLinks e troque aqui)
+    taserRetirada:   'https://docs.google.com/forms/d/e/1FAIpQLScfPvxufb8wq-EbbkcQie45yCKFxW0hT5672dqFvxG7nki8xQ/viewform',
+    taserDefeito:    'https://docs.google.com/forms/d/e/1FAIpQLSfHRSu2A5XJ_TEwCLgzFY0AEdTeR470AyBNCmAv7jQWpYElYA/viewform',
+    taserOcorrencia: 'https://docs.google.com/forms/d/e/1FAIpQLSeLAD56cWpmVyY-0bSQspLfv6YqrNOwPu0IrtUhvBqWzFgiIA/viewform',
+    vrt:             'https://script.google.com/macros/s/AKfycbxO5hGOZpHlN0nYu7y-VkqAWbcdDSqbEiQ8uyEcktZMjZywcNrnTDWfUELIDexxjvZ7/exec'
+  };
+  // ====================================================================
+
+  document.querySelectorAll('[data-link]').forEach(function (a) {
+    const url = LINKS[a.dataset.link];
+    if (url) { a.href = url; }
+    else { a.classList.add('pendente'); a.removeAttribute('target'); a.addEventListener('click', function (e) { e.preventDefault(); alert('Link ainda não configurado.'); }); }
+  });
+
+  function mostrar(nome) {
+    document.querySelectorAll('.tela').forEach(function (t) { t.classList.toggle('ativa', t.id === 'tela-' + nome); });
+    window.scrollTo(0, 0);
+  }
+  function rota() {
+    const h = (location.hash || '#inicio').slice(1);
+    mostrar(['taser'].indexOf(h) >= 0 ? h : 'inicio');
+  }
+  document.querySelectorAll('[data-vai]').forEach(function (b) {
+    b.addEventListener('click', function () { location.hash = b.dataset.vai; });
+  });
+  window.addEventListener('hashchange', rota);
+  rota();
+
+  // Botão "Instalar" (aparece quando o Chrome permite instalar)
+  let convite = null;
+  const botaoInstalar = document.getElementById('instalar');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); convite = e; botaoInstalar.style.display = 'flex';
+  });
+  botaoInstalar.addEventListener('click', function () {
+    if (!convite) return;
+    convite.prompt();
+    convite.userChoice.then(function () { convite = null; botaoInstalar.style.display = 'none'; });
+  });
+  window.addEventListener('appinstalled', function () { botaoInstalar.style.display = 'none'; });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
