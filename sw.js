@@ -1,6 +1,6 @@
 // Service worker simples: guarda a página inicial para abrir rápido e mesmo sem internet.
 // Os links dos sistemas (Google) sempre vão à internet.
-const CACHE = 'sisgma-v9';
+const CACHE = 'sisgma-10';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/gcm.png', './icons/gma.png', './icons/taser.png'];
 
 self.addEventListener('install', (e) => {
